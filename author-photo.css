@@ -17,9 +17,9 @@
 }
 .hero--author-photo .hero-portrait img {
   position: absolute;
-  inset: auto -3.5vw 3% auto;
+  inset: auto -2.6vw 3% auto;
   display: block;
-  width: min(56vw, 770px);
+  width: min(59vw, 806px);
   height: auto;
   max-width: none;
   aspect-ratio: 1;
@@ -62,7 +62,7 @@
 }
 @media (max-width: 1050px) and (min-width: 761px) {
   .hero--author-photo h1 { font-size: clamp(60px, 8.35vw, 96px); }
-  .hero--author-photo .hero-portrait img { width: min(64vw, 690px); right: -7vw; }
+  .hero--author-photo .hero-portrait img { width: min(67vw, 720px); right: -6vw; }
 }
 @media (max-width: 760px) {
   .hero.hero--author-photo { --hero-scene-position: 61% bottom; }
@@ -75,7 +75,7 @@
   }
   .hero--author-photo .hero-portrait img {
     inset: auto auto 2% 50%;
-    width: min(112vw, 550px);
+    width: min(114vw, 560px);
     transform: translateX(-50%) scaleX(-1);
   }
   .hero-landscape-front::before {
@@ -87,6 +87,7 @@
 /* At 320–374 px both controls remain in the visible left gutter without
    forcing a horizontal pan or obscuring the calendar sample. */
 @media (max-width: 374px) {
+  .hero--author-photo .hero-portrait img { width: 112vw; }
   .calendar-arrows #calendar-prev { top: 54%; }
   .calendar-arrows #calendar-next { top: 68%; left: -60px; right: auto; }
 }
