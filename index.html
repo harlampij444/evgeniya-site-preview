@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="personal.css">
   <link rel="stylesheet" href="lunar.css?v=catalog-4">
+  <link rel="stylesheet" href="catalog-landscape.css?v=1">
   <link rel="stylesheet" href="author-photo.css?v=depth-1">
   <script src="main.js" defer></script>
 </head>
@@ -53,68 +54,88 @@
     </section>
 
     <section class="products" id="products" aria-labelledby="products-title">
-      <div class="products-scene">
-        <img class="product-scene-art" id="product-scene-art" src="assets/product-scene-blue.png" width="1776" height="888" loading="lazy" alt="" aria-hidden="true">
-        <div class="calendar-color-layers" aria-hidden="true">
-          <img class="calendar-color-layer is-active" src="assets/product-scene-blue.png" width="1776" height="888" loading="lazy" alt="">
-          <img class="calendar-color-layer" src="assets/product-scene-blue.png" width="1776" height="888" loading="lazy" alt="">
-        </div>
-        <div class="products-heading">
-          <span class="section-index">Издания Евгении</span>
-          <h2 id="products-title">Книги <em>и</em> календарь</h2>
+      <div class="catalog-valley">
+        <img class="catalog-terrain" src="assets/catalog-valley-v1.webp" width="1402" height="1122" loading="lazy" alt="">
+        <header class="catalog-scene-heading">
+          <p class="catalog-kicker">Издания Евгении</p>
+          <h2 id="products-title">Книги <em>и</em> календари</h2>
+          <p>Для себя, для ребёнка, для двоих</p>
+        </header>
+
+        <article class="catalog-item catalog-kid" aria-labelledby="catalog-kid-title">
+          <button class="catalog-figure product-enlarge" data-preview="assets/catalog-child-cover-v1.png" type="button" aria-label="Рассмотреть обложку детского гида">
+            <img src="assets/catalog-child-book-v1.webp" loading="lazy" alt="Детский гайд с кремовой обложкой">
+          </button>
+          <header class="catalog-caption">
+            <p class="catalog-kicker">Детский гайд</p>
+            <h3 id="catalog-kid-title">Послание <br>от Вселенной</h3>
+          </header>
+        </article>
+
+        <article class="catalog-item catalog-pair" aria-labelledby="catalog-pair-title">
+          <button class="catalog-figure product-enlarge" data-preview="assets/catalog-pair-cover-v1.webp" type="button" aria-label="Рассмотреть обложку настольного навигатора пары">
+            <img src="assets/catalog-pair-stand-v1.webp" loading="lazy" alt="Горизонтальный настольный навигатор на кольцах и подставке">
+          </button>
+          <header class="catalog-caption">
+            <p class="catalog-kicker">Настольное издание</p>
+            <h3 id="catalog-pair-title">МЫ — Навигатор пары</h3>
+          </header>
+        </article>
+
+        <div class="catalog-series-note" aria-hidden="true">
+          <span>✦</span>
+          <p class="catalog-kicker">Персональная серия</p>
         </div>
 
-        <div class="product-stage">
-          <article class="calendar-display" aria-labelledby="calendar-title">
-            <button class="calendar-object product-enlarge" id="calendar-object" type="button" aria-label="Увеличить календарь «Жизнь по резонансу»">
-              <img id="calendar-photo" src="assets/calendar-sheet-blue.png" width="1200" height="2257" loading="lazy" alt="Настоящий макет календаря «Жизнь по резонансу» в синем оформлении">
+        <article class="catalog-item catalog-calendar" aria-labelledby="calendar-title">
+          <button class="catalog-figure catalog-calendar-figure product-enlarge" id="calendar-object" type="button" aria-label="Увеличить календарь «Жизнь по резонансу»">
+            <img class="catalog-zoom-source" id="calendar-photo" src="assets/calendar-sheet-blue.png" width="1200" height="2257" loading="lazy" alt="Макет календаря «Жизнь по резонансу» в синем оформлении">
+            <img class="catalog-cycle-layer is-active" src="assets/catalog-calendar-blue-v1.webp" loading="lazy" alt="" aria-hidden="true">
+            <img class="catalog-cycle-layer" src="assets/catalog-calendar-blue-v1.webp" loading="lazy" alt="" aria-hidden="true">
+          </button>
+          <header class="catalog-caption">
+            <p class="catalog-kicker">Персональный календарь</p>
+            <h3 id="calendar-title">Жизнь по резонансу</h3>
+            <p class="catalog-color" id="calendar-variant" aria-live="polite">Минеральная ночь · синий</p>
+            <span id="calendar-count" hidden>01 / 04</span>
+            <div class="catalog-color-controls" role="group" aria-label="Переключить расцветку календаря">
+              <button type="button" id="calendar-prev" aria-label="Предыдущая расцветка календаря">←</button>
+              <button type="button" id="calendar-next" aria-label="Следующая расцветка календаря">→</button>
+            </div>
+          </header>
+        </article>
+
+        <div class="catalog-shelf" aria-label="Три персональных гида">
+          <article class="catalog-item catalog-adult">
+            <button class="catalog-figure product-enlarge" data-preview="assets/personality.png" type="button" aria-label="Увеличить обложку гида «Личность»">
+              <img src="assets/personality-mockup-v1.webp" loading="lazy" alt="Квадратный синий гайд «Личность»">
             </button>
-            <div class="calendar-arrows" role="group" aria-label="Переключить расцветку календаря">
-              <button type="button" id="calendar-prev" aria-label="Предыдущая расцветка календаря"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
-              <button type="button" id="calendar-next" aria-label="Следующая расцветка календаря"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
-            </div>
-            <div class="calendar-control">
-              <div>
-                <p class="display-kicker">Персональный календарь</p>
-                <h3 id="calendar-title">Жизнь по резонансу</h3>
-                <p class="calendar-variant" id="calendar-variant" aria-live="polite">Минеральная ночь · синий</p>
-              </div>
-            </div>
-            <p class="calendar-count" id="calendar-count" aria-hidden="true">01 / 04</p>
+            <header class="catalog-caption"><h3>Личность</h3></header>
           </article>
-
-          <div class="book-display" aria-label="Три персональных гида">
-            <span class="catalog-lift catalog-lift-money" aria-hidden="true"></span>
-            <span class="catalog-lift catalog-lift-relationships" aria-hidden="true"></span>
-            <article class="display-book display-book-personality" aria-labelledby="personality-title">
-              <button class="book-object product-enlarge" type="button" aria-label="Увеличить обложку гида «Личность»">
-                <div class="book-cover"><img src="assets/personality.png" width="596" height="596" loading="lazy" alt="Настоящая обложка персонального гида «Личность»"></div>
-              </button>
-              <h3 id="personality-title">Личность</h3>
-            </article>
-            <article class="display-book display-book-money" aria-labelledby="money-title">
-              <button class="book-object product-enlarge" type="button" aria-label="Увеличить обложку гида «Деньги»">
-                <div class="book-cover"><img src="assets/money.png" width="420" height="596" loading="lazy" alt="Настоящая обложка персонального гида «Деньги»"></div>
-              </button>
-              <h3 id="money-title">Деньги</h3>
-            </article>
-            <article class="display-book display-book-relationships" aria-labelledby="relationships-title">
-              <button class="book-object product-enlarge" type="button" aria-label="Увеличить обложку гида «Отношения»">
-                <div class="book-cover"><img src="assets/relationships.png" width="420" height="596" loading="lazy" alt="Настоящая обложка персонального гида «Отношения»"></div>
-              </button>
-              <h3 id="relationships-title">Отношения</h3>
-            </article>
-          </div>
+          <article class="catalog-item catalog-adult">
+            <button class="catalog-figure product-enlarge" data-preview="assets/money.png" type="button" aria-label="Увеличить обложку гида «Деньги»">
+              <img src="assets/catalog-money-v1.webp" loading="lazy" alt="Зелёный гайд «Деньги»">
+            </button>
+            <header class="catalog-caption"><h3>Деньги</h3></header>
+          </article>
+          <article class="catalog-item catalog-adult">
+            <button class="catalog-figure product-enlarge" data-preview="assets/relationships.png" type="button" aria-label="Увеличить обложку гида «Отношения»">
+              <img src="assets/catalog-relationships-v1.webp" loading="lazy" alt="Бордовый гайд «Отношения»">
+            </button>
+            <header class="catalog-caption"><h3>Отношения</h3></header>
+          </article>
         </div>
       </div>
 
       <div class="catalog-notes">
-        <p class="catalog-intro">Четыре издания — четыре способа познакомиться с материалами Евгении. Здесь показаны примеры оформления; содержание персонализируется.</p>
+        <p class="catalog-intro">Выберите издание, чтобы рассмотреть обложку. Здесь показаны примеры оформления; содержание персонализируется.</p>
         <div class="catalog-grid">
           <div><span>01 / Личность</span><p>Личность, ресурсы, таланты, род, карма и предназначение.</p></div>
           <div><span>02 / Деньги</span><p>Финансовая карма, денежный канал, таланты и варианты профессиональной реализации.</p></div>
           <div><span>03 / Отношения</span><p>Взаимоотношения, семейный канал, общение, партнёрство и сексуальность.</p></div>
           <div><span>04 / Календарь</span><p>Гид по семи индивидуальным периодам года: темы каждого периода, действия, ограничения и аффирмации. Точка ZERO, золотые часы, настенный формат.</p></div>
+          <div><span>05 / Послание от Вселенной</span><p>Иллюстрированный персональный гайд для ребёнка и родителей.</p></div>
+          <div><span>06 / Навигатор пары</span><p>Настольное издание о совместимости и отношениях в паре.</p></div>
         </div>
       </div>
     </section>
