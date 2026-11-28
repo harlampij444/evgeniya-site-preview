@@ -67,7 +67,8 @@
   letter-spacing: .03em;
 }
 .catalog-item { position: absolute; }
-.catalog-kid { left: 14.45%; bottom: 63.35%; width: 14.05%; }
+.catalog-kid { left: 13.825%; bottom: 63.35%; width: 15.3%; }
+.catalog-kid .catalog-figure { aspect-ratio: 148 / 210; }
 .catalog-pair { left: 60.3%; bottom: 57.35%; width: 29.15%; }
 .catalog-calendar { left: 10%; bottom: 22.25%; width: 17.7%; }
 .catalog-figure {
