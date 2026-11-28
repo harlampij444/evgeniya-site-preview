@@ -930,3 +930,127 @@ body { background: var(--night); color: var(--ivory); }
 @media (prefers-reduced-motion: reduce) {
   .calendar-color-layer, .calendar-arrows button { transition: none; }
 }
+
+/* Keep the original installation except for the old blue book footprint. */
+.book-display::before {
+  position: absolute;
+  top: 46.4487%;
+  left: 49.3236%;
+  width: 17.2492%;
+  height: 46.4487%;
+  content: "";
+  background: url("assets/shelf-personality-background.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.display-book-personality {
+  z-index: 1;
+  top: auto;
+  bottom: 9.9%;
+  left: 50.97%;
+  width: 14.43%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.display-book-personality .book-object,
+.display-book-personality .book-object:is(:hover, :focus-visible) { opacity: 1; }
+.display-book-personality .book-cover,
+.display-book-personality .book-cover:is(:hover, :focus-visible),
+.display-book-personality:hover .book-cover,
+.display-book-personality .book-object:focus-visible .book-cover {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  width: 96%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  isolation: isolate;
+  opacity: 1;
+  transform: skew(-1.9deg, 1.1deg);
+  transform-origin: left bottom;
+  box-shadow: -2px 3px 5px #02040bdb;
+}
+.display-book-personality .book-cover::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  border-radius: 1px;
+  background: linear-gradient(90deg, #080a184f, #efddb323 1.4%, transparent 4%),
+    linear-gradient(180deg, #c8b99835, transparent 1.5%);
+  pointer-events: none;
+}
+.display-book-personality .book-cover::after {
+  position: absolute;
+  z-index: -1;
+  inset: 1.2% -3.6% .2% auto;
+  width: 4%;
+  content: "";
+  border-radius: 0 1px 2px 0;
+  background: repeating-linear-gradient(90deg, #56483f 0 1px, #9d886f 1px 2px, #b09a80 2px 3px);
+  transform: skewY(14deg);
+  box-shadow: 2px 1px 5px #05060cc9;
+}
+.display-book-personality .book-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1px;
+}
+.catalog-lift {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: url("assets/product-scene-blue.png") center / 100% 100% no-repeat;
+  opacity: 0;
+  filter: brightness(1);
+  transform: scale(1);
+  transition: transform .24s ease, filter .24s ease, opacity 0s .24s;
+  pointer-events: none;
+}
+.catalog-lift-money {
+  clip-path: polygon(66.11% 50.83%, 79.58% 50.06%, 80.26% 51.12%, 79.85% 90.5%, 65.63% 90.64%);
+  transform-origin: 73% 71%;
+}
+.catalog-lift-relationships {
+  clip-path: polygon(80.32% 50.85%, 93.82% 50.05%, 94.72% 51.1%, 94.5% 89.8%, 93.63% 92%, 79.98% 91%);
+  transform-origin: 87.4% 71.2%;
+}
+.display-book-personality .book-object {
+  transform-origin: 50% 53%;
+  transition: transform .24s ease, filter .24s ease;
+}
+.calendar-color-layer {
+  transform-origin: 21.5% 44%;
+  transition: opacity .6s cubic-bezier(.22, .61, .36, 1), filter .24s ease, transform .24s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .book-display:has(.display-book-money .book-object:hover) .catalog-lift-money,
+  .book-display:has(.display-book-relationships .book-object:hover) .catalog-lift-relationships {
+    opacity: 1;
+    filter: brightness(1.12);
+    transform: scale(1.043);
+    transition-delay: 0s;
+  }
+  .display-book-personality .book-object:hover { transform: scale(1.043); filter: brightness(1.11); }
+  .products-scene:has(.calendar-object:hover) .calendar-color-layer { transform: scale(1.035); }
+  .products-scene:has(.calendar-object:hover) .calendar-color-layer.is-active { filter: brightness(1.09); }
+}
+.book-display:has(.display-book-money .book-object:focus-visible) .catalog-lift-money,
+.book-display:has(.display-book-relationships .book-object:focus-visible) .catalog-lift-relationships {
+  opacity: 1;
+  filter: brightness(1.12);
+  transform: scale(1.043);
+  transition-delay: 0s;
+}
+.display-book-personality .book-object:focus-visible { transform: scale(1.043); filter: brightness(1.11); }
+.products-scene:has(.calendar-object:focus-visible) .calendar-color-layer { transform: scale(1.035); }
+.products-scene:has(.calendar-object:focus-visible) .calendar-color-layer.is-active { filter: brightness(1.09); }
+@media (prefers-reduced-motion: reduce) {
+  .products-scene .calendar-color-layer,
+  .products-scene .catalog-lift,
+  .products-scene .display-book-personality .book-object {
+    transform: none !important;
+    transition: none;
+  }
+}
