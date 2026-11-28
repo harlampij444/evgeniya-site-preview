@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080d21">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; connect-src 'none'">
+  <meta name="description" content="Евгения Гальцова — автор персональных гидов «Личность», «Деньги», «Отношения» и календаря «Жизнь по резонансу». Демонстрационная версия сайта для согласования.">
+  <title>Евгения Гальцова — персональные книги и календарь</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/author-photo.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="personal.css">
+  <link rel="stylesheet" href="lunar.css">
+  <link rel="stylesheet" href="author-photo.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="preview-note" role="note">Демонстрация для согласования</div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Евгения Гальцова — к началу страницы">
+      <span class="brand-name">Евгения Гальцова</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+      <a href="#products">Издания</a>
+      <a href="#author">Об Евгении</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--author-photo" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Евгения<br><span>Гальцова</span></h1>
+        <p class="hero-lead">Автор персональных книг и календаря «Жизнь по резонансу».</p>
+        <a class="primary-link" href="#products"><span>Смотреть издания</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="hero-caption">Личность <span aria-hidden="true">✦</span> Деньги <span aria-hidden="true">✦</span> Отношения <span aria-hidden="true">✦</span> Календарь</p>
+      </div>
+
+      <figure class="hero-portrait">
+        <img src="assets/author-photo.webp" width="1024" height="1024" fetchpriority="high" alt="Чёрно-белый портрет Евгении Гальцовой">
+      </figure>
+    </section>
+
+    <section class="products" id="products" aria-labelledby="products-title">
+      <div class="products-scene">
+        <img class="product-scene-art" id="product-scene-art" src="assets/product-scene-blue.png" width="1776" height="888" loading="lazy" alt="" aria-hidden="true">
+        <div class="calendar-color-layers" aria-hidden="true">
+          <img class="calendar-color-layer is-active" src="assets/product-scene-blue.png" width="1776" height="888" loading="lazy" alt="">
+          <img class="calendar-color-layer" src="assets/product-scene-blue.png" width="1776" height="888" loading="lazy" alt="">
+        </div>
+        <div class="products-heading">
+          <span class="section-index">Издания Евгении</span>
+          <h2 id="products-title">Книги <em>и</em> календарь</h2>
+        </div>
+
+        <div class="product-stage">
+          <article class="calendar-display" aria-labelledby="calendar-title">
+            <button class="calendar-object product-enlarge" id="calendar-object" type="button" aria-label="Увеличить календарь «Жизнь по резонансу»">
+              <img id="calendar-photo" src="assets/calendar-sheet-blue.png" width="1200" height="2257" loading="lazy" alt="Настоящий макет календаря «Жизнь по резонансу» в синем оформлении">
+            </button>
+            <div class="calendar-arrows" role="group" aria-label="Переключить расцветку календаря">
+              <button type="button" id="calendar-prev" aria-label="Предыдущая расцветка календаря"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+              <button type="button" id="calendar-next" aria-label="Следующая расцветка календаря"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+            </div>
+            <div class="calendar-control">
+              <div>
+                <p class="display-kicker">Персональный календарь</p>
+                <h3 id="calendar-title">Жизнь по резонансу</h3>
+                <p class="calendar-variant" id="calendar-variant" aria-live="polite">Минеральная ночь · синий</p>
+              </div>
+            </div>
+            <p class="calendar-count" id="calendar-count" aria-hidden="true">01 / 04</p>
+          </article>
+
+          <div class="book-display" aria-label="Три персональных гида">
+            <article class="display-book display-book-personality" aria-labelledby="personality-title">
+              <button class="book-object product-enlarge" type="button" aria-label="Увеличить обложку гида «Личность»">
+                <div class="book-cover"><img src="assets/personality.png" width="596" height="596" loading="lazy" alt="Настоящая обложка персонального гида «Личность»"></div>
+              </button>
+              <h3 id="personality-title">Личность</h3>
+            </article>
+            <article class="display-book display-book-money" aria-labelledby="money-title">
+              <button class="book-object product-enlarge" type="button" aria-label="Увеличить обложку гида «Деньги»">
+                <div class="book-cover"><img src="assets/money.png" width="420" height="596" loading="lazy" alt="Настоящая обложка персонального гида «Деньги»"></div>
+              </button>
+              <h3 id="money-title">Деньги</h3>
+            </article>
+            <article class="display-book display-book-relationships" aria-labelledby="relationships-title">
+              <button class="book-object product-enlarge" type="button" aria-label="Увеличить обложку гида «Отношения»">
+                <div class="book-cover"><img src="assets/relationships.png" width="420" height="596" loading="lazy" alt="Настоящая обложка персонального гида «Отношения»"></div>
+              </button>
+              <h3 id="relationships-title">Отношения</h3>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-notes">
+        <p class="catalog-intro">Четыре издания — четыре способа познакомиться с материалами Евгении. Здесь показаны примеры оформления; содержание персонализируется.</p>
+        <div class="catalog-grid">
+          <div><span>01 / Личность</span><p>Личность, ресурсы, таланты, род, карма и предназначение.</p></div>
+          <div><span>02 / Деньги</span><p>Финансовая карма, денежный канал, таланты и варианты профессиональной реализации.</p></div>
+          <div><span>03 / Отношения</span><p>Взаимоотношения, семейный канал, общение, партнёрство и сексуальность.</p></div>
+          <div><span>04 / Календарь</span><p>Гид по семи индивидуальным периодам года: темы каждого периода, действия, ограничения и аффирмации. Точка ZERO, золотые часы, настенный формат.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="author section-pad" id="author" aria-labelledby="author-title">
+      <div class="section-rail"><span>Евгения Гальцова</span></div>
+      <div class="author-layout">
+        <figure class="author-artwork">
+          <img src="assets/evgeniya-abstract-portrait.png" width="1536" height="1024" loading="lazy" alt="Абстрактный женский профиль из слоёв синей бумаги, с золотым полумесяцем и ветвью">
+        </figure>
+        <div class="author-copy">
+          <p class="product-category">Об авторе</p>
+          <h2 id="author-title">Знакомство<br>с Евгенией</h2>
+          <p>Евгения Гальцова — автор представленных здесь персональных гидов и календаря. Рассказ о её опыте и подходе появится после того, как она предоставит и подтвердит текст.</p>
+          <div class="editorial-placeholder"><span>Материалы ожидаются</span><p>Биография · подтверждённая информация о специализации</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
+      <div class="section-rail"><span>Связь</span></div>
+      <div class="contact-layout">
+        <h2 id="contact-title">Продолжить <br>знакомство</h2>
+        <div><p>Способы связи, цены и условия получения продуктов разместим здесь после согласования с Евгенией.</p><span class="contact-status">Контакты пока не предоставлены</span><a class="contact-back" href="#products">Вернуться к продуктам <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+    <button class="product-dialog-close" type="button" aria-label="Закрыть увеличенное изображение">×</button>
+    <img id="product-dialog-image" src="assets/personality.png" alt="">
+    <p id="product-dialog-title"></p>
+  </dialog>
+
+  <footer class="site-footer"><span>Евгения Гальцова</span><a href="#top">Наверх ↑</a><span>Демонстрация для согласования</span></footer>
+</body>
+</html>
