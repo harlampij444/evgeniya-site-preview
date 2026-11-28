@@ -946,8 +946,10 @@ body { background: var(--night); color: var(--ivory); }
   z-index: 1;
   top: auto;
   bottom: 9.9%;
-  left: 50.97%;
-  width: 14.43%;
+  /* The square face (96% of this box) matches the portrait books' 40% scene height. */
+  right: 34.32%;
+  left: auto;
+  width: 21%;
   height: auto;
   aspect-ratio: 1;
 }
@@ -958,7 +960,7 @@ body { background: var(--night); color: var(--ivory); }
 .display-book-personality:hover .book-cover,
 .display-book-personality .book-object:focus-visible .book-cover {
   position: absolute;
-  inset: 0 auto auto 0;
+  inset: auto auto 0 0;
   display: block;
   width: 96%;
   height: auto;
