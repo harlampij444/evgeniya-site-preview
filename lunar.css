@@ -945,59 +945,32 @@ body { background: var(--night); color: var(--ivory); }
 .display-book-personality {
   z-index: 1;
   top: auto;
-  bottom: 9.9%;
-  /* The square face (96% of this box) matches the portrait books' 40% scene height. */
-  right: 34.32%;
+  bottom: 9.15%;
+  right: 34.18%;
   left: auto;
-  width: 21%;
-  height: auto;
-  aspect-ratio: 1;
+  width: 19.55%;
+  height: 40.45%;
 }
+/* Keep the exact flat source inside the button for zoom. The transparent
+   mockup is the book's face, binding and pages under one perspective. */
 .display-book-personality .book-object,
 .display-book-personality .book-object:is(:hover, :focus-visible) { opacity: 1; }
-.display-book-personality .book-cover,
-.display-book-personality .book-cover:is(:hover, :focus-visible),
-.display-book-personality:hover .book-cover,
-.display-book-personality .book-object:focus-visible .book-cover {
-  position: absolute;
-  inset: auto auto 0 0;
-  display: block;
-  width: 96%;
-  height: auto;
-  aspect-ratio: 1;
-  overflow: visible;
-  isolation: isolate;
-  opacity: 1;
-  transform: skew(-1.9deg, 1.1deg);
-  transform-origin: left bottom;
-  box-shadow: -2px 3px 5px #02040bdb;
-}
-.display-book-personality .book-cover::before {
+.display-book-personality .book-object::before {
   position: absolute;
   z-index: 1;
   inset: 0;
   content: "";
-  border-radius: 1px;
-  background: linear-gradient(90deg, #080a184f, #efddb323 1.4%, transparent 4%),
-    linear-gradient(180deg, #c8b99835, transparent 1.5%);
+  background: url("assets/personality-mockup-v1.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(3px 3px 4px #02050ca6);
   pointer-events: none;
 }
-.display-book-personality .book-cover::after {
+.display-book-personality .book-object::after {
   position: absolute;
-  z-index: -1;
-  inset: 1.2% -3.6% .2% auto;
-  width: 4%;
+  inset: auto -2% -2.4% 0;
+  height: 6%;
   content: "";
-  border-radius: 0 1px 2px 0;
-  background: repeating-linear-gradient(90deg, #56483f 0 1px, #9d886f 1px 2px, #b09a80 2px 3px);
-  transform: skewY(14deg);
-  box-shadow: 2px 1px 5px #05060cc9;
-}
-.display-book-personality .book-cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 1px;
+  background: radial-gradient(ellipse, #02030cce 7%, transparent 72%);
+  pointer-events: none;
 }
 .catalog-lift {
   position: absolute;

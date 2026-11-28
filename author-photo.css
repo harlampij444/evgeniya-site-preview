@@ -1,6 +1,10 @@
-/* Preview variant: keep the source portrait intact; blend its edge into the
-   existing first-screen background rather than recoloring the person's face. */
-.hero.hero--author-photo { overflow: hidden; }
+/* Registered landscape foreground with the original monochrome portrait
+   between the distant terrain and the lower ridge. */
+.hero.hero--author-photo {
+  --hero-scene-position: center bottom;
+  overflow: hidden;
+  background-position: var(--hero-scene-position);
+}
 .hero--author-photo .hero-portrait {
   grid-column: 2;
   align-self: stretch;
@@ -13,25 +17,55 @@
 }
 .hero--author-photo .hero-portrait img {
   position: absolute;
-  inset: auto -5.3vw 0 auto;
+  inset: auto -3.5vw 3% auto;
   display: block;
-  width: min(63vw, 920px);
-  height: 100%;
+  width: min(56vw, 770px);
+  height: auto;
   max-width: none;
-  object-fit: cover;
-  object-position: 53% 43%;
+  aspect-ratio: 1;
+  object-fit: contain;
   filter: none;
-  transform: none;
+  transform: scaleX(-1);
   opacity: 1;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 28%), linear-gradient(0deg, transparent 0%, #000 15%, #000 91%, transparent 100%);
-  mask-composite: intersect;
+  mask-image: none;
 }
-.hero--author-photo::after { z-index: 1; }
-.hero--author-photo .hero-copy { z-index: 2; }
+.hero--author-photo::after { z-index: 0; }
+.hero--author-photo .hero-copy { z-index: 4; }
+.hero-landscape-front {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: url("assets/hero-front-ridge-v1.webp") var(--hero-scene-position, center bottom) / cover no-repeat;
+  pointer-events: none;
+}
+.hero-landscape-front::before,
+.hero-landscape-front::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+.hero-landscape-front::before {
+  inset: 56% -5% 3% 35%;
+  background:
+    radial-gradient(ellipse 32% 11% at 39% 61%, #626d9a45, transparent 92%),
+    radial-gradient(ellipse 29% 8% at 55% 65%, #a0abd83e, transparent 91%),
+    radial-gradient(ellipse 43% 12% at 68% 69%, #4c5c8f4e, transparent 95%),
+    radial-gradient(ellipse 32% 18% at 87% 77%, #707daa37, transparent 93%),
+    radial-gradient(ellipse 36% 10% at 23% 73%, #505c8a36, transparent 92%);
+  transform: rotate(-6deg);
+  filter: blur(13px);
+}
+.hero-landscape-front::after {
+  inset: auto 0 0;
+  height: 11%;
+  background: linear-gradient(transparent, #080d21);
+}
 @media (max-width: 1050px) and (min-width: 761px) {
   .hero--author-photo h1 { font-size: clamp(60px, 8.35vw, 96px); }
+  .hero--author-photo .hero-portrait img { width: min(64vw, 690px); right: -7vw; }
 }
 @media (max-width: 760px) {
+  .hero.hero--author-photo { --hero-scene-position: 61% bottom; }
   .hero--author-photo .hero-portrait {
     grid-column: 1;
     grid-row: 2;
@@ -40,11 +74,13 @@
     min-height: clamp(320px, 100vw, 545px);
   }
   .hero--author-photo .hero-portrait img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-position: center 42%;
-    mask-image: linear-gradient(0deg, transparent 0%, #000 15%, #000 88%, transparent 100%);
+    inset: auto auto 2% 50%;
+    width: min(112vw, 550px);
+    transform: translateX(-50%) scaleX(-1);
+  }
+  .hero-landscape-front::before {
+    inset: 68% -37% 0 -35%;
+    filter: blur(8px);
   }
   .hero--author-photo h1 { font-size: clamp(49px, 14.3vw, 80px); }
 }
