@@ -67,16 +67,18 @@ async function showCalendar(offset) {
     const incoming = calendarLayers[incomingIndex];
     incoming.src = `assets/${color.scene}`;
     await incoming.decode();
-    incoming.classList.remove('is-active');
+    const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     incoming.classList.add('is-incoming');
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (animate) await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     incoming.classList.add('is-active');
     calendarPhoto.src = `assets/${color.file}`;
     calendarPhoto.alt = `Настоящий макет календаря «Жизнь по резонансу» в ${color.alt} оформлении`;
     calendarVariant.textContent = color.label;
     calendarCount.textContent = `${String(target + 1).padStart(2, '0')} / 04`;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      await new Promise(resolve => setTimeout(resolve, 620));
+    if (animate) {
+      const animations = incoming.getAnimations?.();
+      if (animations) await Promise.allSettled(animations.map(animation => animation.finished));
+      else await new Promise(resolve => setTimeout(resolve, 310));
     }
     outgoing.classList.remove('is-active');
     incoming.classList.remove('is-incoming');

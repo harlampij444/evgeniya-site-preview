@@ -114,17 +114,22 @@
   .catalog-figure:hover { transform: scale(1.045); filter: brightness(1.10); }
 }
 .catalog-calendar-figure { aspect-ratio: 449 / 728; }
+.catalog-calendar-stage { position: relative; isolation: isolate; }
 .catalog-calendar-figure .catalog-cycle-layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity .58s ease;
   object-fit: fill;
 }
 .catalog-calendar-figure .catalog-cycle-layer.is-active { opacity: 1; }
 .catalog-calendar-figure .catalog-cycle-layer.is-incoming { z-index: 1; }
+/* Only the new layer fades in. Retiring the old layer is immediate, before
+   the incoming layer relinquishes its top position. */
+@media (prefers-reduced-motion:no-preference) {
+  .catalog-calendar-figure .catalog-cycle-layer.is-active.is-incoming { transition: opacity .28s ease-out; }
+}
 .catalog-caption {
   position: absolute;
   top: calc(100% + .8cqw);
@@ -167,12 +172,20 @@
   content: "";
 }
 .catalog-color { margin: .6cqw 0 0; color: #ded1c4; font-size: clamp(10px,.86cqw,15px); }
-.catalog-color-controls { display: flex; justify-content: center; gap: .45rem; margin: .55cqw auto 0; }
+.catalog-color-controls {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  --calendar-arrow-gap: clamp(7px, 1vw, 14px);
+  pointer-events: none;
+}
 .catalog-color-controls button {
+  position: absolute;
+  top: 50%;
   display: grid;
   place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid #e8c59673;
   border-radius: 50%;
@@ -180,7 +193,11 @@
   color: #f6d8ad;
   font: 500 15px/1 var(--sans);
   cursor: pointer;
+  transform: translateY(-50%);
+  pointer-events: auto;
 }
+.catalog-color-controls #calendar-prev { right: calc(100% + var(--calendar-arrow-gap)); }
+.catalog-color-controls #calendar-next { left: calc(100% + var(--calendar-arrow-gap)); }
 .catalog-color-controls button:hover { background: #1e2843; border-color: #e8c596bb; }
 .catalog-shelf {
   position: absolute;
@@ -239,8 +256,6 @@
   .catalog-series-note::after { display: none; }
   .catalog-series-note p { margin-top: 5px; }
   .catalog-color { margin-top: 6px; }
-  .catalog-color-controls { margin-top: 10px; }
-  .catalog-color-controls button { width: 44px; height: 44px; }
   .catalog-shelf { position: relative; inset: auto; width: 100%; column-gap: 8px; }
   .catalog-shelf .catalog-figure { height: clamp(89px,29cqw,205px); }
   .catalog-shelf .catalog-caption h3 { font-size: clamp(12px,3.2cqw,19px); }
