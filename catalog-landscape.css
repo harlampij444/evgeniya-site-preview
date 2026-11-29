@@ -36,13 +36,14 @@
 }
 .catalog-kicker {
   margin: 0;
-  font: 550 clamp(9px,.78cqw,14px)/1.4 var(--sans);
-  letter-spacing: .19em;
-  text-transform: uppercase;
+  font: 600 clamp(12px,.91cqw,15px)/1.36 var(--sans);
+  letter-spacing: .045em;
   color: #edc798;
 }
 .catalog-scene-heading .catalog-kicker {
   display: inline-flex;
+  letter-spacing: .11em;
+  text-transform: uppercase;
   gap: .9cqw;
   align-items: center;
 }
@@ -171,7 +172,7 @@
   background: linear-gradient(#c3996ba8,transparent);
   content: "";
 }
-.catalog-color { margin: .6cqw 0 0; color: #ded1c4; font-size: clamp(10px,.86cqw,15px); }
+.catalog-color { margin: .6cqw 0 0; color: #ded1c4; font-size: clamp(12px,.94cqw,16px); }
 .catalog-color-controls {
   position: absolute;
   z-index: 2;

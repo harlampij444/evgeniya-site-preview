@@ -7,22 +7,24 @@
   <meta name="theme-color" content="#080d21">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'">
   <meta name="description" content="Евгения Гальцова — автор персональных гидов «Личность», «Деньги», «Отношения» и календаря «Жизнь по резонансу». Демонстрационная версия сайта для согласования.">
   <title>Евгения Гальцова — персональные книги и календарь</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/author-photo-cutout-v1.webp" as="image">
+  <link rel="preload" href="assets/fonts/prata-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/source-sans-3-upright.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="personal.css">
-  <link rel="stylesheet" href="lunar.css?v=catalog-4">
-  <link rel="stylesheet" href="catalog-landscape.css?v=3">
+  <link rel="stylesheet" href="personal.css?v=type-1">
+  <link rel="stylesheet" href="lunar.css?v=catalog-6">
   <link rel="stylesheet" href="author-photo.css?v=depth-3">
+  <link rel="stylesheet" href="catalog-landscape.css?v=4">
   <script src="main.js?v=calendar-2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
-  <div class="preview-note" role="note">Демонстрация для согласования</div>
+  <div class="preview-note" role="note">Демонстрация для согласования · без заказов и оплаты</div>
 
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Евгения Гальцова — к началу страницы">
@@ -143,16 +145,28 @@
     </section>
 
     <section class="author section-pad" id="author" aria-labelledby="author-title">
-      <div class="section-rail"><span>Евгения Гальцова</span></div>
       <div class="author-layout">
         <figure class="author-artwork">
           <img src="assets/evgeniya-abstract-portrait.png" width="1536" height="1024" loading="lazy" alt="Абстрактный женский профиль из слоёв синей бумаги, с золотым полумесяцем и ветвью">
         </figure>
         <div class="author-copy">
-          <p class="product-category">Об авторе</p>
-          <h2 id="author-title">Знакомство<br>с Евгенией</h2>
-          <p>Евгения Гальцова — автор представленных здесь персональных гидов и календаря. Рассказ о её опыте и подходе появится после того, как она предоставит и подтвердит текст.</p>
-          <div class="editorial-placeholder"><span>Материалы ожидаются</span><p>Биография · подтверждённая информация о специализации</p></div>
+          <p class="author-kicker">Об авторе</p>
+          <h2 id="author-title">Знакомство <br>с Евгенией</h2>
+          <p class="author-lead"><strong>Я Евгения Гальцова, семейный нумеролог.</strong> Я создаю персональные разборы для тех, кто хочет лучше понять себя, партнёра или ребёнка.</p>
+          <div class="author-chapter">
+            <h3>Почему я печатаю разборы</h3>
+            <p>Цифровой файл легко теряется среди других. Книгу приятно держать в руках, а к её страницам можно вернуться, когда захочется ещё раз подумать о себе или о близких.</p>
+          </div>
+          <div class="author-chapter">
+            <h3>Что я создаю</h3>
+            <ul class="author-formats">
+              <li><strong>Книги</strong><span>О характере, талантах и точках роста, а ещё о том, как лучше слышать друг друга.</span></li>
+              <li><strong>Детский гайд</strong><span>Для родителей, которые хотят лучше понять ребёнка и поддержать его сильные стороны.</span></li>
+              <li><strong>Календари</strong><span>О темах и задачах разных периодов года.</span></li>
+            </ul>
+          </div>
+          <p class="author-close">Я пишу простым языком, чтобы подсказки из разбора можно было применить в повседневной жизни.</p>
+          <a class="contact-back author-editions" href="#products">Посмотреть издания <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
