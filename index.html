@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="personal.css?v=type-1">
-  <link rel="stylesheet" href="lunar.css?v=catalog-6">
+  <link rel="stylesheet" href="lunar.css?v=catalog-7">
   <link rel="stylesheet" href="author-photo.css?v=depth-3">
   <link rel="stylesheet" href="catalog-landscape.css?v=4">
   <script src="main.js?v=calendar-2" defer></script>
@@ -157,13 +157,18 @@
             <h3>Почему я печатаю разборы</h3>
             <p>Цифровой файл легко теряется среди других. Книгу приятно держать в руках, а к её страницам можно вернуться, когда захочется ещё раз подумать о себе или о близких.</p>
           </div>
-          <div class="author-chapter">
-            <h3>Что я создаю</h3>
-            <ul class="author-formats">
-              <li><strong>Книги</strong><span>О характере, талантах и точках роста, а ещё о том, как лучше слышать друг друга.</span></li>
-              <li><strong>Детский гайд</strong><span>Для родителей, которые хотят лучше понять ребёнка и поддержать его сильные стороны.</span></li>
-              <li><strong>Календари</strong><span>О темах и задачах разных периодов года.</span></li>
-            </ul>
+          <div class="author-chapter author-chapter--formats" id="author-formats">
+            <div class="author-formats-heading">
+              <h3 id="author-formats-title">Что я создаю</h3>
+              <span class="author-formats-hint" aria-hidden="true">Листайте →</span>
+            </div>
+            <div class="author-formats-scroll" role="region" aria-labelledby="author-formats-title" tabindex="0">
+              <ol class="author-formats" role="list">
+                <li><span class="author-format-index" aria-hidden="true">01</span><strong>Книги</strong><span class="author-format-text">О характере, талантах и точках роста, а ещё о том, как лучше слышать друг друга.</span></li>
+                <li><span class="author-format-index" aria-hidden="true">02</span><strong>Детский гайд</strong><span class="author-format-text">Для родителей, которые хотят лучше понять ребёнка и поддержать его сильные стороны.</span></li>
+                <li><span class="author-format-index" aria-hidden="true">03</span><strong>Календари</strong><span class="author-format-text">О темах и задачах разных периодов года.</span></li>
+              </ol>
+            </div>
           </div>
           <p class="author-close">Я пишу простым языком, чтобы подсказки из разбора можно было применить в повседневной жизни.</p>
           <a class="contact-back author-editions" href="#products">Посмотреть издания <span aria-hidden="true">↗</span></a>
